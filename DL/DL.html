@@ -1681,13 +1681,34 @@ html.lb .grid,html.lb #cpSV{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns=%22
 @keyframes lbember{to{transform:rotate(var(--a)) translateX(26px) translateY(-8px);opacity:0}}
 html.lb .tt-body,html.lb .hours,html.lb .hours div,html.lb .dd-add,html.lb .sum,html.lb .est,html.lb .tsub,html.lb #ddBtn,html.lb .beta,html.lb #toast,html.lb .mrow,html.lb .sg{border-color:#8a5326}
 html.lb .dd-add,html.lb .sum{border-radius:6px;background:#22170f;color:#ffd35c}
+
+/* ===== ver 7.6: in-game frame look (chamfered plates, red banner headings) ===== */
+html.lb body{background-image:radial-gradient(circle at 10% 88%,transparent 0 80px,rgba(168,105,42,.1) 80px 83px,transparent 83px 130px,rgba(168,105,42,.07) 130px 132px,transparent 132px),radial-gradient(circle at 92% 14%,transparent 0 60px,rgba(168,105,42,.08) 60px 62px,transparent 62px 100px,rgba(168,105,42,.06) 100px 102px,transparent 102px),radial-gradient(1000px 600px at 85% -10%,rgba(179,16,15,.16),transparent 62%),repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,transparent 0 220px,rgba(0,0,0,.35) 220px 222px) !important}
+html.lb .panel,html.lb .gauge,html.lb .cgauge,html.lb .mbox,html.lb #pop,html.lb #ddPop,html.lb #cpop,html.lb #viewPanel,html.lb #sndPanel,html.lb #doneDlg,html.lb #ddMenu{border:0 !important;border-radius:0 !important;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);background:linear-gradient(135deg,transparent 50%,#a8692a 50%,#a8692a calc(50% + 3.5px),transparent calc(50% + 3.5px)) left top/16px 16px no-repeat,linear-gradient(225deg,transparent 50%,#a8692a 50%,#a8692a calc(50% + 3.5px),transparent calc(50% + 3.5px)) right top/16px 16px no-repeat,linear-gradient(315deg,transparent 50%,#a8692a 50%,#a8692a calc(50% + 3.5px),transparent calc(50% + 3.5px)) right bottom/16px 16px no-repeat,linear-gradient(45deg,transparent 50%,#a8692a 50%,#a8692a calc(50% + 3.5px),transparent calc(50% + 3.5px)) left bottom/16px 16px no-repeat,linear-gradient(180deg,rgba(255,184,28,.06),transparent 80px),#18110e !important;box-shadow:inset 0 0 0 3px #a8692a,inset 0 0 0 5px #3d0907,inset 0 0 0 6px rgba(255,184,28,.25) !important}
+html.lb .p-head{background:linear-gradient(90deg,#ffb81c 0 9px,transparent 9px),linear-gradient(180deg,transparent 44%,rgba(255,70,45,.28) 46% 54%,transparent 56%),linear-gradient(90deg,#6e0b09,#3a0705 80%,#24100c);border:0;border-bottom:2px solid #a8692a;border-radius:0;padding-left:22px}
+html.lb .p-head h2{color:#fff1c0;text-shadow:0 0 10px rgba(255,160,30,.8),0 1px 0 #000}
+html.lb .tabs{border:0;background:transparent;display:inline-flex;gap:6px;padding:0;overflow:visible;border-radius:0}
+html.lb .tabs button,html.lb .seg2 button{border:0;border-radius:0;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);background:linear-gradient(180deg,#4a3422,#2a1c12);box-shadow:inset 0 0 0 2px #8a5326,inset 0 0 0 3px rgba(0,0,0,.5);padding:8px 16px}
+html.lb .tabs button.on,html.lb .seg2 button.on,html.lb .tabs button.on:hover{background:linear-gradient(180deg,#d4160f,#8a0907);box-shadow:inset 0 0 0 2px #ffb81c,inset 0 0 0 4px #4a0a08;color:#ffe27a}
+html.lb .tabs button:hover{background:linear-gradient(180deg,#6a4628,#3a2514);box-shadow:inset 0 0 0 2px #ffb81c}
+html.lb button:not(.tabs button):not(.seg2 button):not(.sub):not(.mv button),html.lb .chip,html.lb .sub,html.lb input[type=text],html.lb input[type=date],html.lb #addIn,html.lb #addEst{clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px);border-radius:0}
+html.lb .dd-label{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%);padding-right:16px;border:0;background:linear-gradient(90deg,#ffb81c 0 6px,#a50c0a 6px,#7a0907)}
+html.lb #clock{clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);border:0;border-radius:0;box-shadow:inset 0 0 0 3px #a8692a,inset 0 0 0 5px #3d0907}
+html.lb .g-track{clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%);border-radius:0}
+html.lb .mo-d,html.lb .mo-w,html.lb .wk-day,html.lb .todo{border-radius:0;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+html.lb .tt-body{background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px),#100b08}
+html.lb .seg2{border:0 !important;background:transparent !important;display:inline-flex;gap:6px;padding:0;overflow:visible}
+html.lb .mo-d,html.lb .mo-w,html.lb .wk-day,html.lb .todo,html.lb input[type=text],html.lb input[type=date],html.lb #addIn,html.lb #addEst,html.lb .chip,html.lb .sub{clip-path:none !important;border-radius:4px !important}
+html.lb .mo-d,html.lb .mo-w{border:1.5px solid rgba(168,105,42,.6) !important}
+html.lb .mo-d.today,html.lb .mo-d.cur,html.lb .mo-d.sel{border-color:#ffb81c !important;box-shadow:0 0 10px rgba(255,140,20,.45)}
+html.lb input[type=text],html.lb input[type=date]{border:1.5px solid #a8692a !important}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation=".75" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 14 -5"/></filter></svg>
 <header class="top">
   <div class="lhead">
-    <div class="brand"><span id="logo"></span><div><b>DL</b></div><em class="beta">ver 7.5</em></div>
+    <div class="brand"><span id="logo"></span><div><b>DL</b></div><em class="beta">ver 7.6</em></div>
     <div class="tabs" id="tabs"><button data-v="day" class="on">일간</button><button data-v="week">주간</button><button data-v="month">월간</button><button data-v="year">연간</button></div>
   </div>
   <div class="datenav">
