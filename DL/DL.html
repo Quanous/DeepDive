@@ -1759,13 +1759,29 @@ html.lb main>.lbR{animation:lbR .52s cubic-bezier(.16,.84,.24,1) both}
 html.lb footer{display:flex !important;justify-content:flex-start !important;padding:0 0 12px 30px !important}
 html.lb .gauge,html.lb .cgauge{margin:0 !important;width:min(640px,calc(100vw - 640px)) !important;min-width:420px}
 @media (max-width:1180px){html.lb footer{padding-left:20px !important}html.lb .gauge,html.lb .cgauge{width:min(520px,calc(100vw - 80px)) !important;min-width:0}}
+
+/* ===== ver 7.9: rectangular tool buttons, in-game proportions, no logo/version badge ===== */
+#logo,.brand .beta{display:none !important}
+html.lb .brand b{font-size:34px;letter-spacing:.16em}
+html.lb .tools{gap:5px;padding:0}
+html.lb .tools::before{left:-10px;right:-14px;height:44px;margin-top:-22px;opacity:.9}
+html.lb .tools .chip{width:70px;height:54px;padding:4px 2px;font-size:11.5px;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px) !important}
+html.lb .tools .chip::before{inset:2.5px;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+html.lb .lhead .tabs{gap:4px;right:22px;bottom:12px;padding:8px 10px;background:linear-gradient(180deg,#7d0c0a,#3d0907);border:2px solid #a8692a;box-shadow:0 0 0 3px #1a0504}
+html.lb .lhead .tabs button{width:112px;height:92px;font-size:17px;gap:4px}
+html.lb .lhead .tabs button::before{font-size:32px}
+html.lb .lhead .tabs button.on{transform:none}
+html.lb #clock{right:520px !important;bottom:22px !important}
+@media (max-width:1180px){html.lb .lhead .tabs{padding:4px 5px}html.lb .lhead .tabs button{width:62px;height:62px;font-size:12px}html.lb #clock{right:10px !important;bottom:90px !important}}
+html.lb .gauge,html.lb .cgauge{width:min(640px,calc(100vw - 760px)) !important}
+html.lb .brand b{display:block !important}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation=".75" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 14 -5"/></filter></svg>
 <header class="top">
   <div class="lhead">
-    <div class="brand"><span id="logo"></span><div><b>DL</b></div><em class="beta">ver 7.8</em></div>
+    <div class="brand"><span id="logo"></span><div><b>DL</b></div><em class="beta">ver 7.9</em></div>
     <div class="tabs" id="tabs"><button data-v="day" class="on">일간</button><button data-v="week">주간</button><button data-v="month">월간</button><button data-v="year">연간</button></div>
   </div>
   <div class="datenav">
