@@ -1716,13 +1716,56 @@ html.lb .swap{animation:lbswap .34s cubic-bezier(.1,.9,.2,1) both !important}
 .lbwipe b{position:absolute;top:-10%;height:120%;width:calc(var(--ww) * .42);left:0;transform:translateX(-60%) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(61,9,7,.55) 30%,rgba(179,16,15,.85) 72%,#ffb81c 94%,#fff0b0 100%);animation:lbwipe .42s cubic-bezier(.55,0,.25,1) forwards}
 .lbwipe b+b{width:calc(var(--ww) * .08);background:linear-gradient(90deg,transparent,rgba(255,184,28,.55));animation-delay:.05s}
 @keyframes lbwipe{0%{transform:translateX(-60%) skewX(-18deg);opacity:1}80%{opacity:1}100%{transform:translateX(calc(var(--ww) * 1.6)) skewX(-18deg);opacity:0}}
+
+/* ===== ver 7.8: Limbus lobby layout, neon text, colliding-window transition ===== */
+html.lb body{text-shadow:0 0 6px rgba(255,150,40,.3)}
+html.lb input,html.lb select,html.lb textarea{text-shadow:none}
+html.lb #printView,html.lb #printView *{text-shadow:none !important}
+html.lb .p-head h2,html.lb .sp-title,html.lb .mbox h3{color:#fff3c8;text-shadow:0 0 4px #ffcf5a,0 0 12px #ff9a1f,0 0 26px rgba(255,90,20,.75),0 1px 0 #000}
+html.lb #dateMain{color:#fff6dc;text-shadow:0 0 5px #ffd36a,0 0 14px #ff9a1f,0 0 30px rgba(255,70,20,.7)}
+html.lb #dateSub,html.lb .le li small,html.lb .sp-note,html.lb .muted{color:#b9a483;text-shadow:none}
+html.lb .g-pct,html.lb .c-num,html.lb #clock{color:#ffd35c;text-shadow:0 0 5px #ffb81c,0 0 16px #ff8a00,0 0 32px rgba(255,60,20,.7)}
+html.lb .dd-n,html.lb .ddl-n,html.lb .hours div.cur{text-shadow:0 0 6px #ffb81c,0 0 16px #ff7a00}
+html.lb .dd-label,html.lb .tabs button.on,html.lb #addForm button,html.lb #popOk,html.lb #ddOk,html.lb .mfoot .ok{color:#fff0b0;text-shadow:0 0 4px #ffd35c,0 0 12px #ff7a00,0 1px 0 #3a0300}
+html.lb .chip,html.lb .sub,html.lb .tabs button{text-shadow:0 0 5px rgba(255,190,80,.55),0 1px 0 #000}
+html.lb .sub.on,html.lb .chip:hover,html.lb .tabs button:hover{text-shadow:0 0 6px #ffd35c,0 0 14px #ff9a1f,0 1px 0 #000;color:#fff0c0}
+html.lb .brand b{color:#fff3c8;text-shadow:0 0 5px #ffd36a,0 0 16px #ff8a00,0 0 30px rgba(255,60,20,.8);letter-spacing:.12em}
+html.lb .mo-d .dn,html.lb .mo-w b,html.lb .mc-head b,html.lb .wk-head b{text-shadow:0 0 5px rgba(255,190,80,.7),0 0 12px rgba(255,120,20,.45)}
+/* top-right: hexagon icon buttons on a red band */
+html.lb .tools{display:flex !important;flex-wrap:nowrap;gap:2px;align-items:center;justify-content:flex-end;position:relative;padding:0 8px}
+html.lb .tools::before{content:"";position:absolute;left:24px;right:0;top:50%;height:24px;margin-top:-12px;background:linear-gradient(180deg,#8a0e0b,#4a0705);border-top:2px solid #a8692a;border-bottom:2px solid #a8692a;z-index:0}
+html.lb .tools .chip{position:relative;isolation:isolate;flex:none;width:68px;height:74px;padding:6px 3px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.15;white-space:normal;word-break:keep-all;clip-path:polygon(22% 0,78% 0,100% 50%,78% 100%,22% 100%,0 50%) !important;background:#b4742f !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;color:#ffe9b0}
+html.lb .tools .chip::before{content:"";position:absolute;inset:3px;clip-path:polygon(22% 0,78% 0,100% 50%,78% 100%,22% 100%,0 50%);background:radial-gradient(circle at 50% 35%,#5a3d26,#241810);z-index:-1}
+html.lb .tools .chip:hover::before{background:radial-gradient(circle at 50% 35%,#8a3a12,#3a1608)}
+html.lb .tools .chip:hover{background:#ffb81c !important}
+/* bottom-right: big nav plates */
+html.lb .lhead .tabs{position:fixed;right:26px;bottom:14px;z-index:60;display:flex;gap:8px;padding:0}
+html.lb .lhead .tabs button{width:86px;height:80px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;letter-spacing:.04em}
+html.lb .lhead .tabs button::before{font-size:26px;line-height:1;filter:drop-shadow(0 0 5px rgba(255,160,40,.8))}
+html.lb .tabs button[data-v=day]::before{content:"📝"}html.lb .tabs button[data-v=week]::before{content:"📋"}html.lb .tabs button[data-v=month]::before{content:"📅"}html.lb .tabs button[data-v=year]::before{content:"🏆"}
+html.lb .lhead .tabs button.on{transform:translateY(-6px)}
+html.lb #clock{right:408px !important;bottom:20px !important}
+/* bottom-left: status bar */
+html.lb .gauge{justify-self:start;margin:0 0 14px 30px !important;width:min(640px,50vw) !important}
+html.lb body{grid-template-rows:auto auto 1fr auto}
+@media (max-width:1180px){html.lb .lhead .tabs{right:10px;gap:4px}html.lb .lhead .tabs button{width:62px;height:62px;font-size:12px}html.lb #clock{right:10px !important;bottom:84px !important}html.lb .gauge{width:min(520px,52vw) !important}}
+/* colliding windows */
+html.lb main.swap{animation:none !important}
+.lbwipe{display:none !important}
+html.lb main>.lbL{animation:lbL .52s cubic-bezier(.16,.84,.24,1) both}
+html.lb main>.lbR{animation:lbR .52s cubic-bezier(.16,.84,.24,1) both}
+@keyframes lbL{0%{transform:translateX(-62vw);opacity:0}55%{opacity:1}78%{transform:translateX(7px)}100%{transform:none;opacity:1}}
+@keyframes lbR{0%{transform:translateX(62vw);opacity:0}55%{opacity:1}78%{transform:translateX(-7px)}100%{transform:none;opacity:1}}
+html.lb footer{display:flex !important;justify-content:flex-start !important;padding:0 0 12px 30px !important}
+html.lb .gauge,html.lb .cgauge{margin:0 !important;width:min(640px,calc(100vw - 640px)) !important;min-width:420px}
+@media (max-width:1180px){html.lb footer{padding-left:20px !important}html.lb .gauge,html.lb .cgauge{width:min(520px,calc(100vw - 80px)) !important;min-width:0}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation=".75" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 14 -5"/></filter></svg>
 <header class="top">
   <div class="lhead">
-    <div class="brand"><span id="logo"></span><div><b>DL</b></div><em class="beta">ver 7.7</em></div>
+    <div class="brand"><span id="logo"></span><div><b>DL</b></div><em class="beta">ver 7.8</em></div>
     <div class="tabs" id="tabs"><button data-v="day" class="on">일간</button><button data-v="week">주간</button><button data-v="month">월간</button><button data-v="year">연간</button></div>
   </div>
   <div class="datenav">
@@ -3457,6 +3500,18 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setView(b.dat
   const sv=setView,sh=shift;
   setView=function(v){if(v!==view)wipe();return sv.apply(this,arguments)};
   shift=function(n){wipe();return sh.apply(this,arguments)};
+})();
+
+(function(){
+  function col(){
+    if(!lbOn())return;
+    const m=document.querySelector('main:not(.hidden)');if(!m)return;
+    [...m.children].forEach((c,i)=>{c.classList.remove('lbL','lbR');void c.offsetWidth;c.classList.add(i%2?'lbR':'lbL')});
+    setTimeout(()=>[...m.children].forEach(c=>c.classList.remove('lbL','lbR')),620);
+  }
+  const sv=setView,sh=shift;
+  setView=function(v){const ch=v!==view;const r=sv.apply(this,arguments);if(ch)col();return r};
+  shift=function(n){const r=sh.apply(this,arguments);col();return r};
 })();
 /* fullscreen */
 let hostFs=false;
