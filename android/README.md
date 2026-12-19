@@ -1,4 +1,4 @@
-# HL for Android
+# DL for Android
 
 `DL/DL.apk` is the same single-file planner (`DL/DL.html`) wrapped in a tiny WebView app (`com.heeseop.hl`).
 It works offline, needs no permissions, and keeps its data inside the app.

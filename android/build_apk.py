@@ -36,10 +36,14 @@ flats = [os.path.join(WORK, 'compiled', f) for f in os.listdir(os.path.join(WORK
 base = os.path.join(WORK, 'base.apk')
 run(AAPT2, 'link', '-o', base, '-I', FRAMEWORK, '--manifest', os.path.join(HERE, 'AndroidManifest.xml'),
     '-A', os.path.join(WORK, 'assets'), '--min-sdk-version', '29', '--target-sdk-version', '34',
-    '--version-code', '52', '--version-name', '5.2', *flats)
+    '--version-code', '80', '--version-name', '8.0', *flats)
 # ---- code
 src = os.path.join(HERE, 'src/com/heeseop/hl/MainActivity.java')
 run('javac', '--release', '8', '-cp', os.path.join(TOOLS, 'android34.jar'), '-d', os.path.join(WORK, 'classes'), src)
+for r_, _d, fs_ in os.walk(os.path.join(WORK, 'classes')):   # dx 1.7 reads class version <= 50
+    for f_ in fs_:
+        if f_.endswith('.class'):
+            q_ = os.path.join(r_, f_); b_ = bytearray(open(q_, 'rb').read()); b_[6:8] = b'\x00\x32'; open(q_, 'wb').write(b_)
 run('java', '-cp', os.path.join(TOOLS, 'dx.jar'), 'com.android.dx.command.Main', '--dex',
     '--output=' + os.path.join(WORK, 'classes.dex'), os.path.join(WORK, 'classes'))
 # ---- assemble: aapt2 output + classes.dex, resources.arsc stored + 4-byte aligned (zipalign-style)
@@ -67,7 +71,6 @@ with open(unsigned, 'wb') as raw:
 # ---- sign
 if not os.path.exists(KS):
     run('keytool', '-genkeypair', '-keystore', KS, '-storetype', 'PKCS12', '-storepass', KSPASS, '-alias', 'hl',
-        '-keyalg', 'RSA', '-keysize', '2048', '-validity', '36500', '-dname', 'CN=HL Planner, O=HL, C=KR')
-run('javac', '-cp', os.path.join(TOOLS, 'apksig.jar'), '-d', WORK, os.path.join(HERE, 'Sign.java'))
-print(run('java', '--add-exports', 'java.base/sun.security.x509=ALL-UNNAMED', '--add-exports', 'java.base/sun.security.pkcs=ALL-UNNAMED', '--add-exports', 'java.base/sun.security.util=ALL-UNNAMED', '-cp', os.path.join(TOOLS, 'apksig.jar') + ':' + WORK, 'Sign', KS, KSPASS, unsigned, OUT).strip())
+        '-keyalg', 'RSA', '-keysize', '2048', '-validity', '36500', '-dname', 'CN=DL Planner, O=DL, C=KR')
+print(run(sys.executable, os.path.join(HERE, 'sign_v2.py'), KS, KSPASS, unsigned, OUT).strip())
 print(OUT, os.path.getsize(OUT) // 1024, 'KB')
