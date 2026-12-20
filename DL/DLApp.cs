@@ -40,7 +40,7 @@ class DpForm : Form
 
     public DpForm()
     {
-        Text = "DL 8.3";
+        Text = "DL 8.4";
         Rectangle wa = Screen.PrimaryScreen.WorkingArea;
         ClientSize = new Size(Math.Min(1500, wa.Width * 92 / 100), Math.Min(920, wa.Height * 92 / 100));
         MinimumSize = new Size(900, 600);
