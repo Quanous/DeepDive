@@ -1718,19 +1718,34 @@ html.lb .swap{animation:lbswap .34s cubic-bezier(.1,.9,.2,1) both !important}
 @keyframes lbwipe{0%{transform:translateX(-60%) skewX(-18deg);opacity:1}80%{opacity:1}100%{transform:translateX(calc(var(--ww) * 1.6)) skewX(-18deg);opacity:0}}
 
 /* ===== ver 8.0: no logo/version, no motion FX ===== */
-#logo,.brand .beta{display:none !important}
+#logo{display:none !important}
+.brand .beta{display:inline-block !important;font-style:normal;font-size:20px;letter-spacing:.06em;margin-left:-4px;border:0;background:none;color:var(--gold,#ffb81c);text-shadow:0 0 8px rgba(255,150,30,.6)}
 .brand b{display:block !important}
 html.lb .brand b{font-size:36px;letter-spacing:.16em;color:#fff3c8;text-shadow:0 0 5px #ffd36a,0 0 16px #ff8a00}
 .lbfx,.lbwipe{display:none !important}
 html.lb .swap{animation:swap .22s ease-out both !important}
 html.lb input,html.lb select,html.lb textarea{text-shadow:none}
+
+/* ===== ver 8.1: detailed plan (상세계획서) ===== */
+#dtModal{position:fixed;inset:0;z-index:75;display:grid;place-items:center;background:rgba(30,28,24,.45)}
+#dtModal.hidden{display:none}
+#dtModal .mbox{width:min(760px,94vw);max-height:92vh;overflow:auto;background:var(--sheet);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:18px 22px}
+#dtModal h3{margin:0 0 2px;font-size:22px}
+#dtModal p.dt-sub{margin:0 0 12px;color:var(--muted);font-size:15px}
+#dtModal label{display:block;margin:12px 0 4px;font-weight:700;font-size:17px}
+#dtModal textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;font-size:17px;line-height:1.5;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--cell,var(--sheet));color:var(--ink);outline:none}
+#dtModal textarea:focus{border-color:var(--gold,var(--ink))}
+#dtModal .dt-foot{display:flex;gap:8px;align-items:center;margin-top:14px}
+#dtModal .dt-foot span{color:var(--muted);font-size:14px}
+#dtModal .dt-foot button{margin-left:auto;padding:7px 18px;font-size:16px}
+#dtBtn.has::after{content:" ●";color:#e04b3c;font-size:10px;vertical-align:top}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation=".75" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 14 -5"/></filter></svg>
 <header class="top">
   <div class="lhead">
-    <div class="brand"><span id="logo"></span><div><b>DL</b></div><em class="beta">ver 8.0</em></div>
+    <div class="brand"><span id="logo"></span><div><b>DL</b></div><em class="beta">8.1</em></div>
     <div class="tabs" id="tabs"><button data-v="day" class="on">일간</button><button data-v="week">주간</button><button data-v="month">월간</button><button data-v="year">연간</button></div>
   </div>
   <div class="datenav">
@@ -1739,7 +1754,7 @@ html.lb input,html.lb select,html.lb textarea{text-shadow:none}
     <button class="ic" id="next" title="다음 날 (→)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="chip" id="today">오늘</button>
   </div>
-  <div class="tools"><button class="chip" id="ddBtn" title="D-DAY 전체 목록 (날짜순)">🔥 D-DAY</button><button class="chip" id="prBtn" title="A4 프린트용 플래너 (세로 · 가로)">🖨 프린트</button><button class="chip" id="vwBtn" title="화면 조절 (투명도 · 크기 · 배경)">🎛 화면</button><button class="chip" id="snd" title="소리 조절">🔊</button><button class="chip" id="fs" title="전체화면 (F11)">⛶ 전체화면</button><button class="chip" id="exp" title="데이터를 파일로 저장">백업</button><button class="chip" id="imp" title="백업 파일 불러오기">복원</button><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+  <div class="tools"><button class="chip" id="dtBtn" title="이 기간의 상세계획서">📑 상세계획서</button><button class="chip" id="ddBtn" title="D-DAY 전체 목록 (날짜순)">🔥 D-DAY</button><button class="chip" id="prBtn" title="A4 프린트용 플래너 (세로 · 가로)">🖨 프린트</button><button class="chip" id="vwBtn" title="화면 조절 (투명도 · 크기 · 배경)">🎛 화면</button><button class="chip" id="snd" title="소리 조절">🔊</button><button class="chip" id="fs" title="전체화면 (F11)">⛶ 전체화면</button><button class="chip" id="exp" title="데이터를 파일로 저장">백업</button><button class="chip" id="imp" title="백업 파일 불러오기">복원</button><input type="file" id="impFile" accept=".json,application/json" hidden></div>
 </header>
 
 <div class="ddbar" id="ddbar"><span class="dd-label">D-DAY</span><div class="dd-list" id="ddList"></div><button class="dd-add" id="ddAdd" title="날짜 칸에서 우클릭해도 추가할 수 있어요">＋ 추가</button></div>
@@ -1838,6 +1853,11 @@ html.lb input,html.lb select,html.lb textarea{text-shadow:none}
   <div class="pop-btns"><button id="dnNo">취소</button><button id="dnSkip">기록 안 함</button><button class="ok" id="dnOk">저장</button></div>
 </div>
 <div id="statModal" class="hidden"><div class="mbox"><h3 id="stH">📊 통계</h3><div id="stBody"></div><div class="mfoot"><button class="ok" id="stClose">닫기</button></div></div></div>
+<div id="dtModal" class="hidden"><div class="mbox"><h3 id="dtTitle"></h3><p class="dt-sub" id="dtSub"></p>
+<label for="dtGoal">🎯 목표</label><textarea id="dtGoal" rows="2" placeholder="이 기간에 꼭 이루고 싶은 것"></textarea>
+<label for="dtPlan">📋 세부 계획</label><textarea id="dtPlan" rows="10" placeholder="줄마다 한 가지씩 적어보세요&#10;(예: 09:00 수학 문제집 3단원 / 영어 단어 50개)"></textarea>
+<label for="dtRev">📝 점검 · 회고</label><textarea id="dtRev" rows="4" placeholder="끝나고 나서 잘한 점, 아쉬운 점, 다음에 바꿀 것"></textarea>
+<div class="dt-foot"><span id="dtSt">자동 저장돼요</span><button class="ok" id="dtClose">닫기</button></div></div></div>
 <div id="ddModal" class="hidden"><div class="mbox"><h3>🔥 D-DAY 목록</h3><p>날짜순 · 우클릭하면 📌 상단 고정 / 해제, 수정, 삭제</p><div id="ddLBody"></div><div class="mfoot"><button id="ddLAdd">+ D-DAY 추가</button><button class="ok" id="ddLClose">닫기</button></div></div></div>
 <div id="ddMenu" class="hidden"></div>
 <div id="ddPop" class="hidden">
@@ -3465,6 +3485,49 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setView(b.dat
   const sv=setView,sh=shift;
   setView=function(v){if(v!==view)wipe();return sv.apply(this,arguments)};
   shift=function(n){wipe();return sh.apply(this,arguments)};
+})();
+
+/* ===== detailed plan (상세계획서): one per day / week / month / year ===== */
+(function(){
+  const KIND={day:'일간',week:'주간',month:'월간',year:'연간'};
+  function dtKey(){
+    const d=parseKey(curKey);
+    if(view==='day')return 'day:'+curKey;
+    if(view==='week')return 'week:'+keyOf(monOf(d));
+    if(view==='month')return 'month:'+ymOf(d.getFullYear(),d.getMonth());
+    return 'year:'+d.getFullYear();
+  }
+  function dtLabel(){
+    const d=parseKey(curKey);
+    if(view==='day')return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
+    if(view==='week'){const m=monOf(d);return `${weekLabel(m)} (${fmtMD(m)} ~ ${fmtMD(addDays(m,6))})`}
+    if(view==='month')return `${d.getFullYear()}년 ${d.getMonth()+1}월`;
+    return `${d.getFullYear()}년`;
+  }
+  const rec=k=>{if(!db.detail)db.detail={};return db.detail[k]};
+  const filled=r=>r&&(r.goal||r.plan||r.rev);
+  function upd(){const b=$('#dtBtn');if(b)b.classList.toggle('has',!!filled(rec(dtKey())))}
+  let openKey=null,tm=null;
+  function flush(){
+    if(!openKey)return;
+    const r={goal:$('#dtGoal').value,plan:$('#dtPlan').value,rev:$('#dtRev').value};
+    if(!db.detail)db.detail={};
+    if(filled(r))db.detail[openKey]=r;else delete db.detail[openKey];
+    save();upd();$('#dtSt').textContent='저장됨';
+  }
+  function openDt(){
+    closePop();openKey=dtKey();const r=rec(openKey)||{};
+    $('#dtTitle').textContent='📑 '+KIND[view]+' 상세계획서';$('#dtSub').textContent=dtLabel();
+    $('#dtGoal').value=r.goal||'';$('#dtPlan').value=r.plan||'';$('#dtRev').value=r.rev||'';$('#dtSt').textContent='자동 저장돼요';
+    $('#dtModal').classList.remove('hidden');setTimeout(()=>$('#dtPlan').focus(),30);
+  }
+  function closeDt(){clearTimeout(tm);flush();openKey=null;$('#dtModal').classList.add('hidden')}
+  ['#dtGoal','#dtPlan','#dtRev'].forEach(q=>$(q).addEventListener('input',()=>{$('#dtSt').textContent='입력 중…';clearTimeout(tm);tm=setTimeout(flush,400)}));
+  $('#dtBtn').onclick=openDt;$('#dtClose').onclick=closeDt;
+  $('#dtModal').addEventListener('mousedown',e=>{if(e.target.id==='dtModal')closeDt()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dtModal').classList.contains('hidden'))closeDt()},true);
+  const rv=renderView;renderView=function(){const r=rv.apply(this,arguments);upd();return r};
+  upd();
 })();
 /* fullscreen */
 let hostFs=false;
