@@ -1739,13 +1739,25 @@ html.lb input,html.lb select,html.lb textarea{text-shadow:none}
 #dtModal .dt-foot span{color:var(--muted);font-size:14px}
 #dtModal .dt-foot button{margin-left:auto;padding:7px 18px;font-size:16px}
 #dtBtn.has::after{content:" ●";color:#e04b3c;font-size:10px;vertical-align:top}
+
+/* ===== ver 8.2: always-on sticky memo (상시메모) ===== */
+#pmPanel{position:fixed;z-index:70;width:320px;display:flex;flex-direction:column;background:var(--sheet);color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#pmPanel.hidden{display:none}
+#pmHead{display:flex;align-items:center;gap:6px;padding:7px 8px 7px 12px;cursor:move;user-select:none;font-size:17px;font-weight:700;border-bottom:1.5px solid var(--line)}
+#pmHead span{margin-right:auto}
+#pmHead button{padding:0 9px;font-size:17px;line-height:26px;background:transparent;border:1px solid var(--line);border-radius:4px;color:inherit}
+#pmText{display:block;width:100%;box-sizing:border-box;height:220px;min-height:90px;resize:both;border:0;outline:none;background:transparent;color:var(--ink);font:inherit;font-size:17px;line-height:1.5;padding:10px 12px}
+#pmPanel.min #pmText{display:none}
+#pmBtn.on{box-shadow:0 0 0 2px var(--gold,var(--ink))}
+html.lb #pmPanel{border:2px solid #8a5326;background:#1a1310;box-shadow:0 0 0 3px #3d0907,0 12px 30px rgba(0,0,0,.65)}
+html.lb #pmHead{background:linear-gradient(90deg,#6e0b09,#2e0806);color:#ffe9a6;text-shadow:0 0 8px rgba(255,150,30,.7)}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation=".75" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 14 -5"/></filter></svg>
 <header class="top">
   <div class="lhead">
-    <div class="brand"><span id="logo"></span><div><b>DL</b></div><em class="beta">8.1</em></div>
+    <div class="brand"><span id="logo"></span><div><b>DL</b></div><em class="beta">8.2</em></div>
     <div class="tabs" id="tabs"><button data-v="day" class="on">일간</button><button data-v="week">주간</button><button data-v="month">월간</button><button data-v="year">연간</button></div>
   </div>
   <div class="datenav">
@@ -1754,7 +1766,7 @@ html.lb input,html.lb select,html.lb textarea{text-shadow:none}
     <button class="ic" id="next" title="다음 날 (→)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="chip" id="today">오늘</button>
   </div>
-  <div class="tools"><button class="chip" id="dtBtn" title="이 기간의 상세계획서">📑 상세계획서</button><button class="chip" id="ddBtn" title="D-DAY 전체 목록 (날짜순)">🔥 D-DAY</button><button class="chip" id="prBtn" title="A4 프린트용 플래너 (세로 · 가로)">🖨 프린트</button><button class="chip" id="vwBtn" title="화면 조절 (투명도 · 크기 · 배경)">🎛 화면</button><button class="chip" id="snd" title="소리 조절">🔊</button><button class="chip" id="fs" title="전체화면 (F11)">⛶ 전체화면</button><button class="chip" id="exp" title="데이터를 파일로 저장">백업</button><button class="chip" id="imp" title="백업 파일 불러오기">복원</button><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+  <div class="tools"><button class="chip" id="pmBtn" title="상시 메모 (날짜와 상관없이 항상 쓰는 메모)">📌 상시메모</button><button class="chip" id="dtBtn" title="이 기간의 상세계획서">📑 상세계획서</button><button class="chip" id="ddBtn" title="D-DAY 전체 목록 (날짜순)">🔥 D-DAY</button><button class="chip" id="prBtn" title="A4 프린트용 플래너 (세로 · 가로)">🖨 프린트</button><button class="chip" id="vwBtn" title="화면 조절 (투명도 · 크기 · 배경)">🎛 화면</button><button class="chip" id="snd" title="소리 조절">🔊</button><button class="chip" id="fs" title="전체화면 (F11)">⛶ 전체화면</button><button class="chip" id="exp" title="데이터를 파일로 저장">백업</button><button class="chip" id="imp" title="백업 파일 불러오기">복원</button><input type="file" id="impFile" accept=".json,application/json" hidden></div>
 </header>
 
 <div class="ddbar" id="ddbar"><span class="dd-label">D-DAY</span><div class="dd-list" id="ddList"></div><button class="dd-add" id="ddAdd" title="날짜 칸에서 우클릭해도 추가할 수 있어요">＋ 추가</button></div>
@@ -1853,6 +1865,7 @@ html.lb input,html.lb select,html.lb textarea{text-shadow:none}
   <div class="pop-btns"><button id="dnNo">취소</button><button id="dnSkip">기록 안 함</button><button class="ok" id="dnOk">저장</button></div>
 </div>
 <div id="statModal" class="hidden"><div class="mbox"><h3 id="stH">📊 통계</h3><div id="stBody"></div><div class="mfoot"><button class="ok" id="stClose">닫기</button></div></div></div>
+<div id="pmPanel" class="hidden"><div id="pmHead"><span>📌 상시메모</span><button id="pmMin" title="접기/펴기">–</button><button id="pmX" title="닫기">✕</button></div><textarea id="pmText" placeholder="날짜와 상관없이 항상 보이는 메모&#10;(할 일 잊지 않기, 자주 보는 정보 등)" spellcheck="false"></textarea></div>
 <div id="dtModal" class="hidden"><div class="mbox"><h3 id="dtTitle"></h3><p class="dt-sub" id="dtSub"></p>
 <label for="dtGoal">🎯 목표</label><textarea id="dtGoal" rows="2" placeholder="이 기간에 꼭 이루고 싶은 것"></textarea>
 <label for="dtPlan">📋 세부 계획</label><textarea id="dtPlan" rows="10" placeholder="줄마다 한 가지씩 적어보세요&#10;(예: 09:00 수학 문제집 3단원 / 영어 단어 50개)"></textarea>
@@ -3528,6 +3541,39 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setView(b.dat
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dtModal').classList.contains('hidden'))closeDt()},true);
   const rv=renderView;renderView=function(){const r=rv.apply(this,arguments);upd();return r};
   upd();
+})();
+
+/* ===== always-on sticky memo ===== */
+(function(){
+  const P=$('#pmPanel'),T=$('#pmText'),H=$('#pmHead');
+  const ui=()=>{if(!db.ui)db.ui={};if(!db.ui.pm)db.ui.pm={open:false,min:false,x:null,y:null,w:320,h:220};return db.ui.pm};
+  const zoom=()=>parseFloat(document.documentElement.style.zoom)||1;
+  function place(){
+    const u=ui(),z=zoom(),W=innerWidth/z,Hh=innerHeight/z;
+    const w=P.offsetWidth||320;
+    let x=u.x==null?W-w-24:u.x,y=u.y==null?Hh-330:u.y;
+    x=Math.max(0,Math.min(x,W-80));y=Math.max(0,Math.min(y,Hh-40));
+    P.style.left=x+'px';P.style.top=y+'px';
+  }
+  function apply(){
+    const u=ui();P.classList.toggle('hidden',!u.open);P.classList.toggle('min',!!u.min);
+    $('#pmBtn').classList.toggle('on',!!u.open);
+    T.style.height=(u.h||220)+'px';P.style.width=(u.w||320)+'px';
+    if(u.open)place();
+  }
+  T.value=db.pmemo||'';
+  let tm=null;
+  T.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{db.pmemo=T.value;save()},350)});
+  new ResizeObserver(()=>{if(!P.classList.contains('hidden')&&!P.classList.contains('min')){const u=ui();const h=T.offsetHeight,w=P.offsetWidth;if(h>60&&(Math.abs(h-(u.h||0))>2||Math.abs(w-(u.w||0))>2)){u.h=h;u.w=w;save()}}}).observe(T);
+  $('#pmBtn').onclick=()=>{const u=ui();u.open=!u.open;save();apply();if(u.open)setTimeout(()=>T.focus(),30)};
+  $('#pmX').onclick=()=>{ui().open=false;save();apply()};
+  $('#pmMin').onclick=()=>{const u=ui();u.min=!u.min;save();apply()};
+  let dr=null;
+  H.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const z=zoom();dr={dx:e.clientX/z-P.offsetLeft,dy:e.clientY/z-P.offsetTop};H.setPointerCapture(e.pointerId)});
+  H.addEventListener('pointermove',e=>{if(!dr)return;const z=zoom(),u=ui();u.x=e.clientX/z-dr.dx;u.y=e.clientY/z-dr.dy;place()});
+  H.addEventListener('pointerup',()=>{if(dr){dr=null;save()}});
+  addEventListener('resize',()=>{if(ui().open)place()});
+  apply();
 })();
 /* fullscreen */
 let hostFs=false;
